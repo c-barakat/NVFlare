@@ -12,4 +12,6 @@ COPY setup.cfg /opt/NVFlare/setup.cfg
 WORKDIR /opt/NVFlare
 RUN pip install -U pip
 RUN pip install -e .
-
+RUN useradd --badname 1000
+COPY cifar-10-python.tar.gz /var/tmp/nvflare/data/
+RUN mkdir -p /var/tmp/nvflare && chmod -R 1777 /var/tmp/nvflare

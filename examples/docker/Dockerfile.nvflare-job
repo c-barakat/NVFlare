@@ -8,7 +8,10 @@ WORKDIR /opt/NVFlare
 # re-download on every source edit.
 COPY setup.py setup.cfg versioneer.py README.md ./
 RUN mkdir -p nvflare && touch nvflare/__init__.py
-RUN pip install -U pip && pip install -e ".[dev,MONITORING,PT]"
+RUN pip install -U pip && pip install -e ".[dev_mac,MONITORING,PT]"
 
 # Copy real source — only this layer reruns on source changes.
 COPY nvflare ./nvflare
+RUN useradd --badname 1000
+COPY cifar-10-python.tar.gz /var/tmp/nvflare/data/
+RUN mkdir -p /var/tmp/nvflare && chmod -R 1777 /var/tmp/nvflare

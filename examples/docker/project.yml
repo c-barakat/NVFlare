@@ -3,16 +3,12 @@ name: docker_test_project
 description: Docker job launcher test project
 
 participants:
-  - name: server
+  - name: 134.94.52.58
     type: server
     org: nvidia
     fed_learn_port: 8002
 
   - name: site-1
-    type: client
-    org: nvidia
-
-  - name: site-2
     type: client
     org: nvidia
 

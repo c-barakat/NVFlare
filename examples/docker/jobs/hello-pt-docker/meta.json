@@ -1,8 +1,8 @@
 {
     "name": "hello-pt",
-    "min_clients": 2,
+    "min_clients": 1,
     "deploy_map": {
-        "app": ["site-1", "server", "site-2"]
+        "app": ["site-1", "server"]
     },
     "launcher_spec": {
         "server": {
@@ -20,5 +20,6 @@
         "site-1": {
             "num_of_gpus": 1
         }
+
     }
 }
